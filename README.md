@@ -12,9 +12,8 @@ A compact blue UI for EverQuest Live (November 2026).
 
 ## Automatic layout (MacroQuest)
 
-1. Copy [noobs_layout.lua](macroquest/lua/noobs_layout.lua) into MacroQuest's `lua` folder.
-2. Apply the [plugin layout settings](docs/technical.md#macroquest-layout-settings) if you use MQ2TargetInfo or MQ2GroupInfo.
-3. In game, run:
+1. Copy the `noobs_layout` folder from the download's `macroquest/lua` folder into MacroQuest's `lua` folder.
+2. In game, with the skin loaded, run:
 
    ```
    /lua run noobs_layout
@@ -23,5 +22,11 @@ A compact blue UI for EverQuest Live (November 2026).
 Automatically detects 1440p, 1080p, or 720p and adjusts for your class.
 
 To restore the default UI, run `/loadskin default`.
+
+## RedGuides Install
+
+1. Watch the [resource](https://www.redguides.com/community/resources/noobs-blue-infinity-mq-blue-infinity-ui.3386/), then run an update with redfetch.
+2. In game, run `/loadskin Freq_di28889`.
+3. (optional) `/lua run noobs_layout` for the automated layout.
 
 [Layout guide](docs/layout.md) | [Technical documentation](docs/technical.md)

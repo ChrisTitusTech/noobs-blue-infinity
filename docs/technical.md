@@ -39,13 +39,49 @@ overrides; the modern client supplies these windows instead.
 
 ## MacroQuest layout settings
 
-Merge the `[UI_Freq_di28889]` sections in
-[MQ2TargetInfo.ini](../macroquest/MQ2TargetInfo.ini) and
-[MQ2GroupInfo.ini](../macroquest/MQ2GroupInfo.ini) into the
+The [Noobs layout Lua script](../macroquest/lua/noobs_layout/init.lua)
+applies these settings. To apply them by hand, merge the
+`[UI_Freq_di28889]` sections below into the
 corresponding MacroQuest configuration files, replacing only that skin's
 section. These settings position the plugin-created controls to match the
 skin's XML layout. Reload the skin with `/loadskin Freq_di28889 1` to keep
 the existing window positions.
+
+`MQ2TargetInfo.ini`:
+
+```ini
+[UI_Freq_di28889]
+Target_BuffWindow_TopOffset=103
+dTopOffset=86
+dBottomOffset=100
+dLeftOffset=50
+CanSeeTopOffset=59
+CanSeeBottomOffset=73
+TargetInfoWindowStyle=0
+TargetInfoAnchoredToRight=0
+Label1=Player_ManaLabel
+Label2=Player_FatigueLabel
+TargetInfoLoc=54,68,24,80
+TargetDistanceLoc=54,68,170,238
+```
+
+`MQ2GroupInfo.ini`:
+
+```ini
+[UI_Freq_di28889]
+DynamicUI=0
+UseGroupLayoutBox=0
+LabelBaseGW=Player_ManaLabel
+GroupDistanceFontSize=1
+GroupDistanceOffset=2
+GroupDistanceLoc=0,-12,105,51
+ComeToMeLoc=39,25,5,59
+FollowMeLoc=39,25,64,118
+MimicMeLoc=39,25,123,177
+HotButton0Loc=24,2,21,43
+HotButton1Loc=24,2,80,102
+HotButton2Loc=24,2,139,161
+```
 
 ## Validation
 

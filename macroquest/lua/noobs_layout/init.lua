@@ -240,6 +240,63 @@ local function validLayout(windows)
     return true
 end
 
+-- MQ2TargetInfo and MQ2GroupInfo ini settings
+local pluginSettings = {
+    {name = 'MQ2TargetInfo', reload = "/targetinfo reload", keys = {
+        {'Target_BuffWindow_TopOffset', '103'},
+        {'dTopOffset', '86'},
+        {'dBottomOffset', '100'},
+        {'dLeftOffset', '50'},
+        {'CanSeeTopOffset', '59'},
+        {'CanSeeBottomOffset', '73'},
+        {'TargetInfoWindowStyle', '0'},
+        {'TargetInfoAnchoredToRight', '0'},
+        {'Label1', 'Player_ManaLabel'},
+        {'Label2', 'Player_FatigueLabel'},
+        {'TargetInfoLoc', '54,68,24,80'},
+        {'TargetDistanceLoc', '54,68,170,238'},
+    }},
+    {name = 'MQ2GroupInfo', reload = "/groupinfo reload", keys = {
+        {'DynamicUI', '0'},
+        {'UseGroupLayoutBox', '0'},
+        {'LabelBaseGW', 'Player_ManaLabel'},
+        {'GroupDistanceFontSize', '1'},
+        {'GroupDistanceOffset', '2'},
+        {'GroupDistanceLoc', '0,-12,105,51'},
+        {'ComeToMeLoc', '39,25,5,59'},
+        {'FollowMeLoc', '39,25,64,118'},
+        {'MimicMeLoc', '39,25,123,177'},
+        {'HotButton0Loc', '24,2,21,43'},
+        {'HotButton1Loc', '24,2,80,102'},
+        {'HotButton2Loc', '24,2,139,161'},
+    }},
+}
+
+local function applyPluginSettings(preview)
+    local section = 'UI_Freq_di28889'
+    for _, plugin in ipairs(pluginSettings) do
+        if mq.TLO.Plugin(plugin.name).IsLoaded() then
+            local ini, changed = plugin.name .. '.ini', false
+            for _, setting in ipairs(plugin.keys) do
+                local key, value = setting[1], setting[2]
+                if mq.TLO.Ini(ini, section, key)() ~= value then
+                    if preview then
+                        log(string.format('Set: %s %s=%s', ini, key, value))
+                    else
+                        mq.cmdf('/ini "%s" "%s" "%s" "%s"', ini, section, key, value)
+                        changed = true
+                    end
+                end
+            end
+            if changed then
+                mq.cmd(plugin.reload)
+                mq.delay(1000)
+                log('Updated ' .. plugin.name .. ' settings.')
+            end
+        end
+    end
+end
+
 local windows = buildLayout(width, height, preset)
 if not validLayout(windows) then return end
 if mode ~= 'preview' then
@@ -252,6 +309,7 @@ end
 
 log(string.format('%s layout for %dx%d%s', preset, width, height, mode == 'preview' and ' (preview)' or ''))
 
+applyPluginSettings(mode == 'preview')
 local applied, issues = 0, 0
 local normalizedBars = {HotButtonWnd2 = true, HotButtonWnd3 = true, HotButtonWnd4 = true}
 for _, r in ipairs(windows) do
