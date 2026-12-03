@@ -1,12 +1,12 @@
 # Automatic window layout
 
-The [Noobs layout Lua script](../macroquest/lua/noobs_layout.lua) arranges the
+The [Noobs layout Lua script](../macroquest/lua/noobs_layout/init.lua) arranges the
 UI to match the monk layout shown in the README. It requires MacroQuest's Lua
 plugin and the Noobs Blue Infinity skin.
 
 ## How to use
 
-1. Copy `noobs_layout.lua` into your MacroQuest `lua` directory.
+1. Copy the `noobs_layout` folder into your MacroQuest `lua` directory.
 2. Set EverQuest to your preferred resolution and load the skin with
    `/loadskin Freq_di28889`.
 3. In game, run one of these commands:
@@ -26,9 +26,9 @@ unchanged. The separate target-of-target window, Actions window, window
 selector bar, and compass are hidden. The target window itself still contains
 target-of-target information.
 
-Use the same command again after changing resolutions. Apply the
+Use the same command again after changing resolutions. It also applies the
 [MacroQuest plugin layout settings](technical.md#macroquest-layout-settings)
-for the target and group windows separately.
+for the target and group windows.
 
 To check the planned positions without moving any windows:
 

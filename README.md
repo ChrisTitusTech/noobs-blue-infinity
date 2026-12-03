@@ -12,9 +12,8 @@ A compact blue UI for EverQuest Live (November 2026).
 
 ## Automatic layout (MacroQuest)
 
-1. Copy [noobs_layout.lua](macroquest/lua/noobs_layout.lua) into MacroQuest's `lua` folder.
-2. Apply the [plugin layout settings](docs/technical.md#macroquest-layout-settings) if you use MQ2TargetInfo or MQ2GroupInfo.
-3. In game, run:
+1. Copy the `noobs_layout` folder from the download's `macroquest/lua` folder into MacroQuest's `lua` folder.
+2. In game, with the skin loaded, run:
 
    ```
    /lua run noobs_layout

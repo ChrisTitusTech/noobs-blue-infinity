@@ -1,5 +1,5 @@
 -- Run from the repository root with Lua or LuaJIT.
-local script = 'macroquest/lua/noobs_layout.lua'
+local script = 'macroquest/lua/noobs_layout/init.lua'
 
 local function run(width, height, preset, mode, options)
     options = options or {}
@@ -24,6 +24,7 @@ local function run(width, height, preset, mode, options)
                     return function() return i == 1 and not options.noMenuItem and 'Show Spinner' or 'Window' end
                 end,
             },
+            Plugin = function() return {IsLoaded = function() return false end} end,
             Window = function(name)
                 if name == options.missing then
                     return {Open = function() return nil end, Width = function() return nil end, Height = function() return nil end}
